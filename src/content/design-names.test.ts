@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { designNames, localizeDesign } from "./design-names";
+import { designSeed } from "@/lib/banner-seed";
+import { FALLBACK_SECTIONS } from "./fallback";
+import { designContact, designNames, localizeDesign } from "./design-names";
 
 const tenant = (over: Partial<Parameters<typeof designNames>[0] & object> = {}) => ({
   slug: "test-gp",
@@ -60,5 +62,53 @@ describe("design text that is translated by lookup", () => {
   it("leaves text that already has its own Marathi alone", () => {
     const out = localizeDesign({ en: "Savardari", mr: "सवरदरी" }, designNames(tenant())) as { en: string; mr?: string };
     expect(out).toEqual({ en: "Test Gram Panchayat", mr: "चाचणी ग्रामपंचायत" });
+  });
+});
+
+describe("the design's contact details", () => {
+  const SAVARDARI = /97676 ?94340|savardarigrampanchayat|410501|४१०५०१/;
+  const lines = { en: "Phone number: +919767694340\nEmail id: savardarigrampanchayat@gmail.com" };
+  const withContact = (contact: { phone?: string; email?: string }) => designNames(tenant({ settings: { contact } }));
+
+  it("never reach another website, on any page", () => {
+    for (const contact of [{}, { phone: "020 1234", email: "office@example.org" }]) {
+      expect(JSON.stringify(localizeDesign(FALLBACK_SECTIONS, withContact(contact)))).not.toMatch(SAVARDARI);
+    }
+  });
+
+  it("stay on the design's own website", () => {
+    expect(designContact({ slug: "savardari" })).toBeNull();
+    expect(JSON.stringify(FALLBACK_SECTIONS)).toMatch(SAVARDARI);
+  });
+
+  it("become the website's own, in English and Marathi", () => {
+    const out = localizeDesign(lines, withContact({ phone: "020 1234", email: "office@example.org" })) as { en: string; mr?: string };
+    expect(out.en).toBe("Phone number: 020 1234\nEmail id: office@example.org");
+    expect(out.mr).toBe("फोन क्रमांक: 020 1234\nई-मेल: office@example.org");
+  });
+
+  it("are left out, label and all, when the website has none", () => {
+    expect(localizeDesign(lines, withContact({}))).toEqual({ en: "", mr: "" });
+    expect(localizeDesign(lines, withContact({ phone: "020 1234" })).en).toBe("Phone number: 020 1234");
+    expect(localizeDesign(lines, withContact({ email: "office@example.org" })).en).toBe("Email id: office@example.org");
+    expect(localizeDesign({ recipientEmail: "savardarigrampanchayat@gmail.com" }, withContact({})).recipientEmail).toBe("");
+  });
+
+  it("point the office map at the website's own village", () => {
+    const out = localizeDesign({ u: "https://www.google.com/maps/embed?pb=!1m2!2m1!1sSavardari,+Khed,+Pune" }, withContact({}));
+    expect(out.u).toBe("https://www.google.com/maps/embed?pb=!1m2!2m1!1sTest Gram Panchayat,+Baramati,+Pune");
+  });
+
+  it("keep a neighbouring village's own address, which may share the PIN code", () => {
+    const own = "Main Road, Chakan, 410501";
+    expect(localizeDesign({ a: own }, withContact({})).a).toBe(own);
+  });
+
+  it("are not prefilled in another website's editor", () => {
+    for (const [page, key] of [["contact", "contact-cards"], ["contact", "feedback-form"], ["contact", "volunteer-registration"], ["contact", "office-location"]] as const) {
+      const seed = designSeed(page, key, "test-gp");
+      expect(seed).toBeDefined();
+      expect(JSON.stringify(localizeDesign(seed, designContact({ slug: "test-gp" })))).not.toMatch(SAVARDARI);
+    }
   });
 });

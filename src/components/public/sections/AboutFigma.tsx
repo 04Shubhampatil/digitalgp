@@ -241,7 +241,7 @@ export async function AboutHistorySection({ slug, locale, data }: SectionProps) 
           <h2 className="mt-[41px] max-w-[536px] text-[30px] leading-[50px] font-bold text-black lg:text-[35px]">{pickText(d.heading, locale)}</h2>
           <p className="mt-[41px] text-[15px] leading-[25px] whitespace-pre-line text-[#414141]">{pickText(d.body, locale)}</p>
           <div className="mt-[41px] flex flex-wrap gap-[21px] lg:-ml-0.5 lg:w-[650px] lg:flex-nowrap">
-            {(d.cards ?? []).map((c, i) => (
+            {(d.cards ?? []).filter((c) => pickText(c.body, locale)).map((c, i) => (
               <div key={i} className="w-full max-w-[315px] rounded-[10px] bg-white px-[19px] pt-5 pb-[47px] text-[15px] leading-[26px] drop-shadow-[0_0_10px_rgba(19,81,48,0.25)] lg:max-w-[314px]">
                 <p className="font-medium text-black">{pickText(c.title, locale)}</p>
                 <p className="mt-2 break-words text-[#414141]">
@@ -340,22 +340,26 @@ export function AboutStructureSection({ slug, locale, data }: SectionProps) {
               <dt className="text-[15px] font-bold">{pickText(o.hoursLabel, locale)}</dt>
               <dd className="mt-2 font-medium whitespace-pre-line">{hours}</dd>
             </div>
-            <div className="py-4 lg:py-[13px]">
-              <dt className="text-[15px] font-bold">{pickText(o.phoneLabel, locale)}</dt>
-              <dd className="mt-2">
-                <a href={`tel:${o.phone}`} className="hover:underline">
-                  {o.phone}
-                </a>
-              </dd>
-            </div>
-            <div className="py-4 lg:py-[13px]">
-              <dt className="text-[15px] font-bold">{pickText(o.emailLabel, locale)}</dt>
-              <dd className="mt-2 break-all">
-                <a href={`mailto:${o.email}`} className="hover:underline">
-                  {o.email}
-                </a>
-              </dd>
-            </div>
+            {o.phone && (
+              <div className="py-4 lg:py-[13px]">
+                <dt className="text-[15px] font-bold">{pickText(o.phoneLabel, locale)}</dt>
+                <dd className="mt-2">
+                  <a href={`tel:${o.phone}`} className="hover:underline">
+                    {o.phone}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {o.email && (
+              <div className="py-4 lg:py-[13px]">
+                <dt className="text-[15px] font-bold">{pickText(o.emailLabel, locale)}</dt>
+                <dd className="mt-2 break-all">
+                  <a href={`mailto:${o.email}`} className="hover:underline">
+                    {o.email}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
       </div>

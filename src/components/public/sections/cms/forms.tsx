@@ -529,7 +529,9 @@ export async function VolunteerCategoriesSection({ slug, locale, data, siblings 
   const t = await getTranslations("public.cms");
   const items = list<{ title?: B; description?: B; iconId?: string; order?: number }>((data as { items?: unknown }).items).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   if (items.length === 0) return null;
-  const reg = (siblings?.["volunteer-registration"] ?? {}) as { heading?: B; description?: B };
+  const reg = (siblings?.["volunteer-registration"] ?? {}) as { heading?: B; description?: B; recipientEmail?: string };
+  // The form below is hidden while the website has no e-mail to send it to: no cards to pick from either.
+  if (reg.recipientEmail === "") return null;
   return (
     <section className="bg-cream py-10 lg:pb-0">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">

@@ -46,8 +46,8 @@ export async function ContactCardsSection({ slug, locale, data }: SectionProps) 
     <section className="bg-cream py-6 lg:pt-[73px] lg:pb-[63px]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[62px]">
         <h2 className="mb-6 text-center lg:mb-[52px] text-[30px] leading-[45px] font-semibold text-black">{pickText(d.heading, locale)}</h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <li className={card}>
+        <ul className={`grid gap-5 sm:grid-cols-2 ${phone || email ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {(phone || email) && <li className={card}>
             <span aria-hidden className={ring}>
               <Phone className="size-9" />
             </span>
@@ -62,7 +62,7 @@ export async function ContactCardsSection({ slug, locale, data }: SectionProps) 
                 {email.split("@")[0]}@<wbr />{email.split("@")[1]}
               </a>
             )}
-          </li>
+          </li>}
           <li className={card}>
             <span aria-hidden className={ring}>
               <Clock className="size-9" />
