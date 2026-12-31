@@ -100,7 +100,7 @@ export function AddUnitDialog({ parent, only }: { parent: AdminUnitDto | null; o
             error={errors.level?.message}
             {...register("level")}
           />
-          <Input label={t("hierarchy.unitCode")} placeholder="e.g. 27-521" error={errors.code?.message} {...register("code")} />
+          <Input label={t("hierarchy.unitCode")} placeholder={t("hierarchy.unitCodePlaceholder")} error={errors.code?.message} {...register("code")} />
           <Input label={t("hierarchy.nameEn")} error={errors.nameEn?.message} {...register("nameEn")} />
           <Input label={t("hierarchy.nameMr")} lang="mr" error={errors.nameMr?.message} {...register("nameMr")} />
           <div className="sm:col-span-2">

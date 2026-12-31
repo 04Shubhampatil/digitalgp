@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleHelp } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -23,6 +24,7 @@ export interface NavGroup {
 }
 
 export function AdminNav({ groups }: { groups: NavGroup[] }) {
+  const tc = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -36,7 +38,7 @@ export function AdminNav({ groups }: { groups: NavGroup[] }) {
       }
     });
   return (
-    <nav aria-label="Admin" className="flex-1 overflow-y-auto px-2.5 py-3">
+    <nav aria-label={tc("adminMenu")} className="flex-1 overflow-y-auto px-2.5 py-3">
       {groups.map((group, gi) => {
         const items = group.items.filter((i) => i.show !== false);
         if (items.length === 0) return null;

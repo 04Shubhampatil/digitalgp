@@ -506,7 +506,7 @@ export const EXTRA_EDITORS: Partial<Record<PageKey, SectionEditorSpec[]>> = {
     section("weather", "weather", {
       // The figures are fetched live from the weather provider: only the place is typed.
       descriptionKey: "weatherAutoDesc",
-      fields: [txt("location", "weatherShownPlace", 120, { placeholder: "Savardari, Maharashtra" }), txt("place", "weatherLookupPlace", 120, { placeholder: "Khed,IN" })],
+      fields: [txt("location", "weatherShownPlace", 120, { placeholder: "Savardari, Maharashtra" }), txt("locationMr", "weatherShownPlaceMr", 120, { placeholder: "सवरदरी, महाराष्ट्र" }), txt("place", "weatherLookupPlace", 120, { placeholder: "Khed,IN" })],
     }),
     section("welcome-video", "welcomeVideo", { fields: [bi("heading", "heading"), bi("watchLabel", "watchLabel"), img("imageId", "thumbnail"), link("videoUrl", "videoUrl")] }),
     section("home-gallery", "homeGallery", { fields: [bi("heading", "heading")], items: list("photos", "galleryPhoto", 12, [img("imageId", "photo", { required: true }), bi("caption", "caption")]) }),

@@ -1,6 +1,7 @@
 "use client";
 
 import { Image as ImageIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -24,6 +25,7 @@ const galleryChip = (active: boolean) =>
  * dots under it. Each card shows the caption, the date and an image badge; the photo opens full size.
  */
 export function PhotoGalleryClient({ categories, photos, allLabel, pageLabel }: { categories: { key: string; name: string }[]; photos: GalleryPhoto[]; allLabel: string; /** Dot label with "{n}" for the page number. */ pageLabel?: string }) {
+  const tc = useTranslations("common");
   const [active, setActive] = useState("all");
   const [page, setPage] = useState(0);
   const shown = active === "all" ? photos : photos.filter((p) => p.category === active);
@@ -37,7 +39,7 @@ export function PhotoGalleryClient({ categories, photos, allLabel, pageLabel }: 
   return (
     <div>
       {categories.length > 0 && (
-        <div role="tablist" aria-label="Categories" className="mb-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
+        <div role="tablist" aria-label={tc("categories")} className="mb-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
           <button type="button" role="tab" aria-selected={active === "all"} onClick={() => pick("all")} className={galleryChip(active === "all")}>
             {allLabel}
           </button>

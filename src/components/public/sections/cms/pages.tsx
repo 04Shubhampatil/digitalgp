@@ -264,9 +264,9 @@ export async function PressCoverageSection({ slug, locale, data }: SectionProps)
             <li key={i} className={`${cardClass} flex flex-col lg:min-h-[263px]`}>
               {logo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- website media served by the backend
-                <img src={logo} alt={p.mediaName ?? ""} loading="lazy" className="h-12 w-auto max-w-full self-start object-contain" />
+                <img src={logo} alt={tx({ en: p.mediaName }, locale)} loading="lazy" className="h-12 w-auto max-w-full self-start object-contain" />
               ) : (
-                <span className="text-[16px] font-bold text-[#135130]">{p.mediaName}</span>
+                <span className="text-[16px] font-bold text-[#135130]">{tx({ en: p.mediaName }, locale)}</span>
               )}
               <p className="mt-3 text-[14px] leading-5 font-medium text-black">{tx(p.title, locale)}</p>
               {p.date && (

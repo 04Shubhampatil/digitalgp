@@ -398,7 +398,10 @@ describe("weather cards: live figures, the place typed in the editor", () => {
     const out = withFallback("home", page("home", [{ sectionKey: "weather", data: { location: "Khed, Maharashtra", place: "Khed,IN" } }]));
     const w = out.sections.find((s) => s.sectionKey === "weather")!;
     expect(w.data.temperature).toBeDefined();
-    expect(w.data.location).toEqual({ en: "Khed, Maharashtra", mr: "Khed, Maharashtra" });
+    // Without a Marathi place the card is not told the English one is Marathi: it builds it from the website's names.
+    expect(w.data.location).toEqual({ en: "Khed, Maharashtra" });
+    const both = withFallback("home", page("home", [{ sectionKey: "weather", data: { location: "Khed, Maharashtra", locationMr: "खेड, महाराष्ट्र", place: "Khed,IN" } }]));
+    expect(both.sections.find((s) => s.sectionKey === "weather")!.data.location).toEqual({ en: "Khed, Maharashtra", mr: "खेड, महाराष्ट्र" });
   });
 
   it("home: old manual figures are used as they are", () => {
@@ -420,7 +423,7 @@ describe("weather cards: live figures, the place typed in the editor", () => {
     expect(env.title).toBeDefined();
     expect(env.current).toBeUndefined();
     const spec = editorSpec("home", "weather")!;
-    expect(spec.fields.map((f) => f.name)).toEqual(["location", "place"]);
+    expect(spec.fields.map((f) => f.name)).toEqual(["location", "locationMr", "place"]);
     expect(spec.groups ?? []).toHaveLength(0);
     expect(spec.items ?? []).toHaveLength(0);
   });

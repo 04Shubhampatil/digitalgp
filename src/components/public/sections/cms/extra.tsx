@@ -6,6 +6,7 @@ import { resolveHref } from "@/lib/href";
 import type { SectionProps } from "../index";
 import { TopStatsSection } from "./common";
 import { BudgetChartClient, ThenNowClient, type BudgetChartData } from "./client";
+import { localizeUnits } from "@/i18n/units";
 import { Band, Icon, LinkButton, cardClass, list, mediaUrl, tx, type B } from "./kit";
 
 const byOrder = <T extends { order?: number }>(a: T, b: T) => (a.order ?? 0) - (b.order ?? 0);
@@ -226,7 +227,7 @@ export async function ImpactDashboardSection({ locale, data }: SectionProps) {
               </span>
               <span className="min-w-0">
                 <span className="block text-[22px] leading-7 font-bold" style={{ color: th.fg }}>
-                  {it.value}
+                  {localizeUnits(it.value, locale)}
                 </span>
                 <span className="block text-[13px] font-semibold text-black">{tx(it.title, locale)}</span>
                 {tx(it.description, locale) && <span className="block text-[11px] text-[#414141]">{tx(it.description, locale)}</span>}

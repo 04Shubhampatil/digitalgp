@@ -2,11 +2,12 @@ import { ArrowDown, ArrowRight, ArrowUp, Play } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FigmaIcon } from "@/components/ui/FigmaIcon";
 import { pickText, type Bilingual } from "@/i18n/text";
-import { marathiFor } from "@/i18n/mr-fallback";
+import { localizeUnits, localizeWeather, marathiCondition, marathiPlace } from "@/i18n/units";
 import { getPublicWeather, publicMediaUrl, type PublicWeatherDto } from "@/lib/api/public";
 import type { WardGeometry } from "@/lib/geo";
 import { mediaUrl } from "./cms/kit";
 import { resolveHref } from "@/lib/href";
+import { loadTenant } from "@/lib/public-tenant";
 import type { SectionProps } from "./index";
 import { WardDetailsCard } from "./WardDetailsCard";
 import { sampleWards } from "./ward-sample";
@@ -27,13 +28,12 @@ function HeadingRule() {
  * returns the same shape (or that manual section). The earlier design placeholder used flat fields.
  */
 function normaliseWeather(data: unknown, live: PublicWeatherDto | null, locale: SectionProps["locale"]): Record<string, unknown> {
-  const own = (data ?? {}) as Record<string, unknown> & { current?: PublicWeatherDto["current"]; location?: unknown };
+  const own = (data ?? {}) as Record<string, unknown> & { current?: PublicWeatherDto["current"]; location?: unknown; locationMr?: string };
   const src: { location?: unknown; current?: PublicWeatherDto["current"]; forecast?: PublicWeatherDto["forecast"] } = live?.current ? live : own.current ? (own as { current: PublicWeatherDto["current"]; location?: unknown }) : {};
   if (!src.current) return own;
   const c = src.current;
   const withUnit = (v: string | undefined, unit: string) => (v ? (/[°%]|km|mm/.test(v) ? v : `${v}${unit}`) : undefined);
-  // A place or condition typed as one plain text: the Marathi page uses the design's translation when it has one.
-  const text = (v: unknown) => (typeof v === "string" ? { en: v, mr: marathiFor(v) ?? v } : v);
+  const place = own.location ?? src.location;
   const days = (src.forecast ?? []).slice(0, 5).map((f) => ({
     day: f.date ? new Date(`${f.date}T00:00:00`).toLocaleDateString(locale === "mr" ? "mr-IN" : "en-IN", { weekday: "short" }) : "",
     // The card adds the degree sign itself; the weather service sends "31°C".
@@ -43,9 +43,9 @@ function normaliseWeather(data: unknown, live: PublicWeatherDto | null, locale: 
   return {
     title: own.title,
     // The place shown on the card is the one of the design / the editor; the lookup name ("Khed,IN") only when there is none.
-    location: text(own.location ?? src.location),
+    location: typeof place === "string" ? { en: place, mr: own.locationMr } : place,
     temperature: (c.temperature ?? "").replace(/\s*°\s*C?$/i, ""),
-    condition: text(c.condition),
+    condition: { en: typeof c.condition === "string" ? c.condition : c.condition?.en, mr: marathiCondition(c.condition) ?? undefined },
     feelsLike: withUnit(c.feelsLike, "°C"),
     humidity: withUnit(c.humidity, "%"),
     wind: c.wind,
@@ -55,21 +55,6 @@ function normaliseWeather(data: unknown, live: PublicWeatherDto | null, locale: 
     date: new Date().toLocaleDateString(locale === "mr" ? "mr-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" }),
     days,
   };
-}
-
-/** Marathi form of the placeholder weather values: Devanagari digits, day-part words, month and unit names. */
-function mrWeather(v: string | undefined, locale: string): string | undefined {
-  if (!v || locale !== "mr") return v;
-  const DEV = "०१२३४५६७८९";
-  const MONTHS: Record<string, string> = { Jan: "जाने.", Feb: "फेब्रु.", Mar: "मार्च", Apr: "एप्रि.", May: "मे", Jun: "जून", Jul: "जुलै", Aug: "ऑग.", Sep: "सप्टें.", Oct: "ऑक्टो.", Nov: "नोव्हें.", Dec: "डिसें." };
-  const DIRS: Record<string, string> = { N: "उ", S: "द", E: "पू", W: "प", NW: "वायव्य", NE: "ईशान्य", SW: "नैऋत्य", SE: "आग्नेय" };
-  return v
-    .replace(/(\d{1,2}):(\d{2}) (AM|PM)/g, (_m, h: string, mi: string, ap: string) => (ap === "AM" ? "सकाळी" : "सायं.") + " " + h + ":" + mi)
-    .replace(/km\/hr?\b/g, "किमी/तास")
-    .replace(/\bkm\b/g, "किमी")
-    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m) => MONTHS[m] ?? m)
-    .replace(/\b(NW|NE|SW|SE|N|S|E|W)\b/g, (m) => DIRS[m] ?? m)
-    .replace(/\d/g, (c) => DEV[Number(c)] ?? c);
 }
 
 /**
@@ -94,6 +79,12 @@ export async function WeatherSection({ slug, locale, data }: SectionProps) {
     days?: { day?: string; max?: string; min?: string }[];
   };
   if (!d.temperature) return null;
+  let place = pickText(d.location, locale);
+  if (locale === "mr" && !d.location?.mr?.trim()) {
+    // Only an English place is stored: name it from the website's own Marathi names.
+    const tenant = await loadTenant(slug);
+    place = marathiPlace(d.location?.en, [tenant, tenant.area?.taluka, tenant.area?.district]) ?? place;
+  }
   const stat = (label: string, value?: string) =>
     value ? (
       <p className="text-[12px] leading-4 sm:whitespace-nowrap text-white">
@@ -109,7 +100,7 @@ export async function WeatherSection({ slug, locale, data }: SectionProps) {
     >
       <div className="flex items-start justify-between gap-4 pl-8 text-[12px] leading-4 sm:-mr-3">
         <span className="font-bold">{pickText(d.title, locale)}</span>
-        <span>{pickText(d.location, locale)}</span>
+        <span>{place}</span>
       </div>
       <div className="mt-[14px] flex flex-wrap gap-y-3">
         <p className="flex w-[194px] shrink-0 items-start pl-[31px] font-bold">
@@ -123,8 +114,8 @@ export async function WeatherSection({ slug, locale, data }: SectionProps) {
           <div className="mt-[15px] grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 sm:grid-cols-[225px_auto] gap-y-[11px]">
             {stat(tw("feelsLike"), d.feelsLike)}
             {stat(tw("humidity"), d.humidity)}
-            {stat(tw("wind"), mrWeather(d.wind, locale))}
-            {stat(tw("visibility"), mrWeather(d.visibility, locale))}
+            {stat(tw("wind"), localizeWeather(d.wind, locale))}
+            {stat(tw("visibility"), localizeWeather(d.visibility, locale))}
           </div>
         </div>
       </div>
@@ -138,9 +129,9 @@ export async function WeatherSection({ slug, locale, data }: SectionProps) {
         </ul>
       )}
       <div className="mt-[30px] grid grid-cols-[257px_253px_auto] border-t border-white/40 pt-4 pl-[29px] text-[12px] leading-4 max-sm:grid-cols-1 max-sm:gap-1">
-        <span>{d.sunrise ? `${tw("sunrise")}: ${mrWeather(d.sunrise, locale)}` : ""}</span>
-        <span>{d.sunset ? `${tw("sunset")}: ${mrWeather(d.sunset, locale)}` : ""}</span>
-        <span className="whitespace-nowrap">{mrWeather(d.date, locale)}</span>
+        <span>{d.sunrise ? `${tw("sunrise")}: ${localizeWeather(d.sunrise, locale)}` : ""}</span>
+        <span>{d.sunset ? `${tw("sunset")}: ${localizeWeather(d.sunset, locale)}` : ""}</span>
+        <span className="whitespace-nowrap">{localizeWeather(d.date, locale)}</span>
       </div>
     </div>
   );
@@ -241,7 +232,7 @@ export function VillageProgressSection({ locale, data }: SectionProps) {
           return (
             <li key={i}>
               <p className="text-[12px] leading-[20.7px] font-medium text-black">{pickText(it.label, locale)}</p>
-              <div className="mt-2 h-4 w-full" role="progressbar" aria-label={pickText(it.label, locale)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} title={it.valueText}>
+              <div className="mt-2 h-4 w-full" role="progressbar" aria-label={pickText(it.label, locale)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} title={localizeUnits(it.valueText, locale)}>
                 <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: BAR_COLORS[i % BAR_COLORS.length] }} />
               </div>
             </li>
@@ -291,7 +282,7 @@ export function MonthlyMetricsSection({ locale, data }: SectionProps) {
               <div className="flex items-center gap-4 px-1">
                 <FigmaIcon name={icon} width={54} />
                 <div>
-                  <p className="text-[22px] leading-[30px] font-medium text-[#135130]">{m.value}</p>
+                  <p className="text-[22px] leading-[30px] font-medium text-[#135130]">{localizeUnits(m.value, locale)}</p>
                   {caption && <p className="text-[8px] leading-3 text-[#414141]">{caption}</p>}
                 </div>
               </div>
@@ -335,7 +326,7 @@ export async function WardDetailsSection({ slug, locale, data }: SectionProps) {
     colour: w.colour,
     geometry: w.geometry,
     mapImage: w.mapImageId ? mediaUrl(slug, w.mapImageId) : undefined,
-    items: (w.items ?? []).map((it) => ({ label: pickText(it.label, locale), valueText: it.valueText ?? "", percent: it.percent })),
+    items: (w.items ?? []).map((it) => ({ label: pickText(it.label, locale), valueText: localizeUnits(it.valueText, locale), percent: it.percent })),
   }));
   if (wards.length === 0) return null;
   // Only one ward entered so far: add two sample wards (same rows, other figures), so the map and the ward selector can be tried out.
@@ -347,7 +338,7 @@ export async function WardDetailsSection({ slug, locale, data }: SectionProps) {
       heading={pickText(d.heading, locale) || t("wardDetails")}
       wards={shown}
       sample={sample}
-      labels={{ zoomIn: t("mapZoomIn"), zoomOut: t("mapZoomOut"), sampleData: t("sampleData"), allWards: t("allWards") }}
+      labels={{ zoomIn: t("mapZoomIn"), zoomOut: t("mapZoomOut"), sampleData: t("sampleData"), allWards: t("allWards"), map: t("wardMap") }}
       mapSrc={d.mapImageUrl}
       viewAll={va?.href && pickText(va.label, locale) ? { label: pickText(va.label, locale), href: resolveHref(va.href, slug) } : undefined}
     />

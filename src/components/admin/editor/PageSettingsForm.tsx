@@ -64,9 +64,9 @@ export function PageSettingsForm({ page, canUpdate }: { page: PageDto; canUpdate
         </label>
       </div>
       <fieldset disabled={!canUpdate || pending} className="grid gap-4 sm:grid-cols-2">
-        <Input label={`${t("seoTitle")} · English`} maxLength={200} value={values.seoTitleEn} onChange={(e) => set("seoTitleEn", e.target.value)} />
+        <Input label={`${t("seoTitle")} · ${tc("english")}`} maxLength={200} value={values.seoTitleEn} onChange={(e) => set("seoTitleEn", e.target.value)} />
         <Input label={`${t("seoTitle")} · मराठी`} lang="mr" maxLength={200} value={values.seoTitleMr} onChange={(e) => set("seoTitleMr", e.target.value)} />
-        <Textarea label={`${t("seoDescription")} · English`} rows={3} maxLength={500} value={values.seoDescriptionEn} onChange={(e) => set("seoDescriptionEn", e.target.value)} />
+        <Textarea label={`${t("seoDescription")} · ${tc("english")}`} rows={3} maxLength={500} value={values.seoDescriptionEn} onChange={(e) => set("seoDescriptionEn", e.target.value)} />
         <Textarea label={`${t("seoDescription")} · मराठी`} lang="mr" rows={3} maxLength={500} value={values.seoDescriptionMr} onChange={(e) => set("seoDescriptionMr", e.target.value)} />
         <div className="sm:col-span-2">
           <MediaField label={t("shareImage")} value={values.shareImageId} onChange={(id) => set("shareImageId", id)} tenantId={page.tenantId} disabled={!canUpdate} />

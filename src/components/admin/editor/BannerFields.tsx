@@ -137,12 +137,12 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
   const imageUrl = typeof imageId === "string" && imageId ? adminMediaUrl(imageId) : previewImage;
 
   /** Segmented choice (text position, content width). */
-  const segment = ({ path, options, stacked }: { path: string; options: readonly string[]; stacked?: boolean }) => (
+  const segment = ({ path, label, options, stacked }: { path: string; label: string; options: readonly string[]; stacked?: boolean }) => (
     <Controller
       control={ctl}
       name={path}
       render={({ field: f }) => (
-        <div role="radiogroup" className={cn("grid gap-2", stacked ? "grid-cols-1" : "grid-cols-3")}>
+        <div role="radiogroup" aria-label={label} className={cn("grid gap-2", stacked ? "grid-cols-1" : "grid-cols-3")}>
           {options.map((o) => (
             <button
               key={o}
@@ -161,21 +161,21 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
     />
   );
 
-  const slider = ({ path, min, max, unit }: { path: string; min: number; max: number; unit: string }) => (
+  const slider = ({ path, label, min, max, unit }: { path: string; label: string; min: number; max: number; unit: string }) => (
     <Controller
       control={ctl}
       name={path}
       render={({ field: f }) => (
         <div className="flex items-center gap-3">
-          <input type="range" min={min} max={max} value={Number(f.value) || min} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className="h-1.5 flex-1 cursor-pointer accent-primary" />
-          <input type="number" min={min} max={max} value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={cn(control, "w-20 text-center")} aria-label={path} />
+          <input type="range" min={min} max={max} value={Number(f.value) || min} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className="h-1.5 flex-1 cursor-pointer accent-primary" aria-label={label} />
+          <input type="number" min={min} max={max} value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={cn(control, "w-20 text-center")} aria-label={label} />
           <span className="text-xs text-muted">{unit}</span>
         </div>
       )}
     />
   );
 
-  const colourBox = ({ path }: { path: string }) => (
+  const colourBox = ({ path, label }: { path: string; label: string }) => (
     <Controller
       control={ctl}
       name={path}
@@ -183,20 +183,20 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
         const v = String(f.value ?? "");
         return (
           <div className="flex h-9 items-center gap-2 rounded-[4px] border border-line-strong bg-surface px-2">
-            <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(v) ? v : "#000000"} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value.toUpperCase())} className="size-5 cursor-pointer rounded border-0 bg-transparent p-0" aria-label={path} />
-            <input value={v} maxLength={7} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className="w-full bg-transparent text-sm outline-none" />
+            <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(v) ? v : "#000000"} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value.toUpperCase())} className="size-5 cursor-pointer rounded border-0 bg-transparent p-0" aria-label={label} />
+            <input value={v} maxLength={7} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className="w-full bg-transparent text-sm outline-none" aria-label={label} />
           </div>
         );
       }}
     />
   );
 
-  const selectBox = ({ path, options }: { path: string; options: readonly string[] }) => (
+  const selectBox = ({ path, label, options }: { path: string; label: string; options: readonly string[] }) => (
     <Controller
       control={ctl}
       name={path}
       render={({ field: f }) => (
-        <select value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={control}>
+        <select value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={control} aria-label={label}>
           {options.map((o) => (
             <option key={o} value={o}>
               {opt(o)}
@@ -216,7 +216,7 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
           control={ctl}
           name="layout"
           render={({ field: f }) => (
-            <div role="radiogroup" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div role="radiogroup" aria-label={t("fields.bannerLayout")} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {LAYOUTS.map((l) => (
                 <button
                   key={l}
@@ -307,9 +307,9 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
           <div className={card}>
             <p className={heading}>4. {t("fields.textPosition")}</p>
             <span className={subLabel}>{t("fields.horizontalPosition")}</span>
-            {segment({ path: "textPosition.horizontal", options: group("textPosition", "horizontal").options ?? [] })}
+            {segment({ path: "textPosition.horizontal", label: t("fields.horizontalPosition"), options: group("textPosition", "horizontal").options ?? [] })}
             <span className={cn(subLabel, "mt-3")}>{t("fields.verticalAlignment")}</span>
-            {segment({ path: "textPosition.vertical", options: group("textPosition", "vertical").options ?? [], stacked: true })}
+            {segment({ path: "textPosition.vertical", label: t("fields.verticalAlignment"), options: group("textPosition", "vertical").options ?? [], stacked: true })}
           </div>
 
           {/* 5. Overlay */}
@@ -319,15 +319,15 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
                 <span className={subLabel}>{t("fields.overlayColour")}</span>
-                {colourBox({ path: "overlay.colour" })}
+                {colourBox({ path: "overlay.colour", label: t("fields.overlayColour") })}
               </div>
               <div>
                 <span className={subLabel}>{t("fields.overlayIntensity")}</span>
-                {slider({ path: "overlay.intensity", min: 0, max: 100, unit: "%" })}
+                {slider({ path: "overlay.intensity", label: t("fields.overlayIntensity"), min: 0, max: 100, unit: "%" })}
               </div>
               <div>
                 <span className={subLabel}>{t("fields.gradientDirection")}</span>
-                {selectBox({ path: "overlay.gradient", options: group("overlay", "gradient").options ?? [] })}
+                {selectBox({ path: "overlay.gradient", label: t("fields.gradientDirection"), options: group("overlay", "gradient").options ?? [] })}
               </div>
             </div>
           </div>
@@ -336,19 +336,19 @@ export function BannerFields({ spec, control: ctl, tenantId, errors, canEdit, pr
           <div className={card}>
             <p className={heading}>6. {t("fields.bannerAppearance")}</p>
             <span className={subLabel}>{t("fields.bannerHeight")}</span>
-            {slider({ path: "appearance.height", min: 200, max: 1200, unit: "px" })}
+            {slider({ path: "appearance.height", label: t("fields.bannerHeight"), min: 200, max: 1200, unit: "px" })}
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
               <div>
                 <span className={subLabel}>{t("fields.contentWidth")}</span>
-                {selectBox({ path: "appearance.contentWidth", options: group("appearance", "contentWidth").options ?? [] })}
+                {selectBox({ path: "appearance.contentWidth", label: t("fields.contentWidth"), options: group("appearance", "contentWidth").options ?? [] })}
               </div>
               <div>
                 <span className={subLabel}>{t("fields.cornerRadius")}</span>
-                <Controller control={ctl} name="appearance.cornerRadius" render={({ field: f }) => <input type="number" min={0} max={48} value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={control} />} />
+                <Controller control={ctl} name="appearance.cornerRadius" render={({ field: f }) => <input type="number" min={0} max={48} value={String(f.value ?? "")} disabled={!canEdit} onChange={(e) => f.onChange(e.target.value)} className={control} aria-label={t("fields.cornerRadius")} />} />
               </div>
               <div>
                 <span className={subLabel}>{t("fields.textColour")}</span>
-                {colourBox({ path: "appearance.textColour" })}
+                {colourBox({ path: "appearance.textColour", label: t("fields.textColour") })}
               </div>
             </div>
           </div>

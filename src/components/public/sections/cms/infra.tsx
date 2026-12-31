@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { FigmaIcon } from "@/components/ui/FigmaIcon";
 import { pickText, type Bilingual } from "@/i18n/text";
+import { localizeUnits } from "@/i18n/units";
 import { resolveHref } from "@/lib/href";
 import type { SectionProps } from "../index";
 import { InfraMapClient } from "./infra-map-client";
@@ -90,7 +91,7 @@ export function FacilityGridSection({ locale, data }: SectionProps) {
                       {pickText(it.label, locale)}
                     </p>
                     <p className="text-[13.8px] leading-[19px] text-[#135130]">
-                      {pickText(it.value, locale)}
+                      {localizeUnits(pickText(it.value, locale), locale)}
                     </p>
                   </div>
                 </li>
@@ -308,7 +309,7 @@ export async function StatusCardsSection({ slug, locale, data }: SectionProps) {
                       className="text-[34px] leading-[44px] font-bold"
                       style={{ color: GREEN }}
                     >
-                      {c.primaryValue}
+                      {localizeUnits(c.primaryValue, locale)}
                     </p>
                     {tx(c.statusText, locale) && (
                       <p
@@ -326,7 +327,7 @@ export async function StatusCardsSection({ slug, locale, data }: SectionProps) {
                       {tx(c.bottomLabel, locale)}
                     </p>
                     <p className="mt-[3px] text-[20px] leading-[30px] font-bold text-black">
-                      {c.bottomValue}
+                      {localizeUnits(c.bottomValue, locale)}
                     </p>
                   </div>
                 )}

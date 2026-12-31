@@ -43,7 +43,13 @@
     "firstPage": "First page",
     "nextPage": "Next",
     "noResults": "No records found",
-    "marathiLatin": "Marathi"
+    "marathiLatin": "Marathi",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "pagination": "Pages",
+    "breadcrumb": "You are here",
+    "adminMenu": "Admin menu",
+    "categories": "Categories"
   },
   "auth": {
     "welcomeBack": "Welcome back",
@@ -138,7 +144,8 @@
       "viewGps": "View Gram Panchayats",
       "deleteUnit": "Delete",
       "deleteConfirm": "Delete {name}? This only works when nothing is inside it: no Gram Panchayats, website, users with access or content. It cannot be undone.",
-      "editRow": "Edit"
+      "editRow": "Edit",
+      "unitCodePlaceholder": "e.g. 27-521"
     },
     "websites": {
       "title": "GP Website Management",
@@ -1470,7 +1477,8 @@
       "energy": "Energy",
       "infrastructure": "Infrastructure"
     },
-    "noticeLatestTab": "Announcements"
+    "noticeLatestTab": "Announcements",
+    "wardMap": "Ward map"
   },
   "editor": {
     "subtitle": "Editing content for {name}. Each section has its own draft; publish when it is ready.",
@@ -1927,7 +1935,8 @@
       "fundingValue": "Share for the chart (crore)",
       "personRole": "Role / ward",
       "iconPicture": "Icon picture",
-      "storyTag": "Label under the story (e.g. the scheme)"
+      "storyTag": "Label under the story (e.g. the scheme)",
+      "weatherShownPlaceMr": "Place shown on the card (Marathi)"
     },
     "order": "Order",
     "addNew": "Add New {name}",

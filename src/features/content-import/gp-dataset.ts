@@ -175,7 +175,7 @@ export function buildSections(d: GpDataset, media: (path: string) => string, cur
   const img = v.images ?? {};
   const imageIf = (field: string, path?: string) => (path ? { [field]: media(path) } : {});
   // The Home banner (the hero at the top of the site) is the website's own design and is never changed by an import.
-  add("home", "weather", { ...keep("home", "weather"), place: d.contact.weatherLocation, location: `${v.name.en}, ${v.state.en}` });
+  add("home", "weather", { ...keep("home", "weather"), place: d.contact.weatherLocation, location: `${v.name.en}, ${v.state.en}`, locationMr: `${v.name.mr}, ${v.state.mr}` });
   if (d.events.length) {
     const shortDate = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : "");
     const whatsNew = keep("home", "whats-new");

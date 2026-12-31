@@ -40,6 +40,7 @@ export function FieldInput({
   fallbackImage?: string;
 }) {
   const t = useTranslations("editor");
+  const tc = useTranslations("common");
   const label = t(`fields.${spec.labelKey}`) + (spec.required ? " *" : "");
   const optionLabel = (v: string) => (t.has(`options.${v}`) ? t(`options.${v}`) : v);
 
@@ -233,7 +234,7 @@ export function FieldInput({
               {rows.map((r, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <div className={cn("grid flex-1 gap-2", !compact && "sm:grid-cols-2")}>
-                    <Input compact label={`${label} ${i + 1} · English`} placeholder="English" value={r.en ?? ""} onChange={(e) => set(i, "en", e.target.value)} maxLength={spec.max && spec.max <= 200 ? 200 : 200} disabled={disabled} />
+                    <Input compact label={`${label} ${i + 1} · ${tc("english")}`} placeholder={tc("english")} value={r.en ?? ""} onChange={(e) => set(i, "en", e.target.value)} maxLength={spec.max && spec.max <= 200 ? 200 : 200} disabled={disabled} />
                     <Input compact label={`${label} ${i + 1} · मराठी`} placeholder="मराठी" lang="mr" value={r.mr ?? ""} onChange={(e) => set(i, "mr", e.target.value)} maxLength={200} disabled={disabled} />
                   </div>
                   <button type="button" aria-label={t("removeEntry")} disabled={disabled} onClick={() => field.onChange(rows.filter((_, j) => j !== i))} className="rounded p-2 text-danger hover:bg-danger-soft disabled:opacity-40">

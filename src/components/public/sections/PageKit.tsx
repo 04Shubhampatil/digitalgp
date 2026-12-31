@@ -2,6 +2,7 @@ import { ArrowRight, Building2, CircleCheck, ClipboardPlus, Droplet, GlassWater,
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { localizeDate, pair, pickText, type Bilingual } from "@/i18n/text";
+import { localizeUnits } from "@/i18n/units";
 import { listPublicProjects, listPublicSuccessStories, publicMediaUrl } from "@/lib/api/public";
 import { detailHref, resolveHref } from "@/lib/href";
 import { FigmaIcon } from "@/components/ui/FigmaIcon";
@@ -61,7 +62,7 @@ export async function ProjectShowcaseSection({ slug, locale, data }: SectionProp
           name: pickText(p.name, locale),
           location: pickText(p.location, locale) || undefined,
           year: p.year,
-          budget: p.budget,
+          budget: localizeUnits(p.budget, locale) || undefined,
           outcome: pickText(p.outcome, locale) || undefined,
           families: p.families,
           imageUrl: p.imageUrl ?? "/images/figma/about-road.png",
@@ -241,7 +242,7 @@ export function ImpactGridSection({ locale, data }: SectionProps) {
             <div>
               <p className="text-[10px] leading-[14px] font-semibold whitespace-nowrap text-[#135130]">{pickText(it.label, locale)}</p>
               <p className="mt-1.5 whitespace-nowrap text-[24px] leading-[33px] font-semibold text-black">
-                {it.value}
+                {localizeUnits(it.value, locale)}
                 {it.unit && <span className="ml-1 text-[14px] font-semibold">{pickText({ en: it.unit }, locale)}</span>}
               </p>
             </div>
@@ -337,7 +338,7 @@ export function FinancialOverviewSection({ slug, locale, data }: SectionProps) {
                   <li key={i} className="flex items-center gap-2">
                     <span aria-hidden className="size-3 rounded-full" style={{ backgroundColor: SOURCE_COLORS[i % SOURCE_COLORS.length] }} />
                     <span className="min-w-0 flex-1 text-black">{pickText(s.label, locale)}</span>
-                    <span className="shrink-0 text-[#414141]">{s.amount}</span>
+                    <span className="shrink-0 text-[#414141]">{localizeUnits(s.amount, locale)}</span>
                   </li>
                 ))}
               </ul>
@@ -478,7 +479,7 @@ export function FacilityGridSection({ locale, data }: SectionProps) {
                   <FigmaIcon name={`fac-${icon}`} width={71} />
                   {/* Figma 375:14772: 20px labels on up to two lines (62px box), 12px value at the foot. */}
                   <p className="mt-3 min-h-[62px] text-[20px] leading-[21px] font-medium text-black">{pickText(it.label, locale)}</p>
-                  <p className="mt-auto pt-3 text-[12px] text-[#414141]">{pickText(it.value, locale)}</p>
+                  <p className="mt-auto pt-3 text-[12px] text-[#414141]">{localizeUnits(pickText(it.value, locale), locale)}</p>
                 </li>
               );
             })}

@@ -119,7 +119,7 @@ function fillLabels(sectionKey: string, data: Obj, fallback: Obj): Obj {
     // Live weather: the card draws the provider's figures. The published section only names the place; the design card
     // (with its sample figures) stays for when the provider is not available. Old manual figures still win if present.
     if (has(data.current)) return data;
-    const shown = typeof data.location === "string" && data.location.trim() ? { en: data.location, mr: data.location } : fallback.location;
+    const shown = typeof data.location === "string" && data.location.trim() ? { en: data.location, ...(typeof data.locationMr === "string" && data.locationMr.trim() ? { mr: data.locationMr } : {}) } : fallback.location;
     return { ...fallback, location: shown };
   }
   if (sectionKey === "weather-update") {

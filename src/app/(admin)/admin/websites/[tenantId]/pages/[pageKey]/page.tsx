@@ -18,6 +18,7 @@ import { SchemesManager } from "@/components/admin/websites/SchemesManager";
 import { PageEditorHeader } from "@/components/admin/editor/PageEditorHeader";
 import { content, tenants } from "@/lib/api/admin";
 import { publicAnchor } from "@/content/fallback";
+import { designContact, localizeDesign } from "@/content/design-names";
 import { bannerPreviewImage, bannerSeed, designSeed, sectionSeed } from "@/lib/banner-seed";
 import { isEditorCard } from "@/lib/editor-sections";
 import { isApiError } from "@/lib/api/client";
@@ -139,7 +140,7 @@ export default async function PageEditor({ params, searchParams }: { params: Pro
         section={section}
         capabilities={user.capabilities}
         defaultOpen
-        initialData={section.sectionKey === "banner" ? seed : (sectionSeed(pageKey, section.sectionKey, welcomeData) ?? (!section.draft && !section.published ? designSeed(pageKey, section.sectionKey, tenant.slug, tenant.settings.contact?.email, tenant.settings.weather?.location) : undefined))}
+        initialData={section.sectionKey === "banner" ? seed : (sectionSeed(pageKey, section.sectionKey, welcomeData) ?? (!section.draft && !section.published ? localizeDesign(designSeed(pageKey, section.sectionKey, tenant.slug, tenant.settings.contact?.email, tenant.settings.weather?.location), designContact(tenant)) : undefined))}
         previewImage={section.sectionKey === "banner" ? bannerPreviewImage(pageKey) : undefined}
         viewHref={sitePublic ? `${pageHref(tenant.slug, pageKey)}?highlight=${PUBLIC_ANCHOR[section.sectionKey] ?? publicAnchor(pageKey, section.sectionKey, !!section.published)}` : undefined}
       />

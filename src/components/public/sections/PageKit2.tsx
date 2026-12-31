@@ -2,6 +2,7 @@ import { ArrowRight, Brush, ChevronRight, Cog, Droplets, FileText, Hammer, Hands
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { pickText, type Bilingual } from "@/i18n/text";
+import { localizeUnits } from "@/i18n/units";
 import { resolveHref } from "@/lib/href";
 import { FigmaIcon } from "@/components/ui/FigmaIcon";
 import { MediaTabs, type MediaCard } from "./KitClient";
@@ -37,7 +38,7 @@ export function StatCardsSection({ locale, data }: SectionProps) {
                 <span aria-hidden className={`flex size-[91px] items-center justify-center rounded-full ${ring} ${fg}`}>
                   <Icon className="size-10" strokeWidth={1.7} />
                 </span>
-                <p className="mt-3 text-[45px] leading-[54px] font-bold text-[#135130]">{it.value}</p>
+                <p className="mt-3 text-[45px] leading-[54px] font-bold text-[#135130]">{localizeUnits(it.value, locale)}</p>
                 <p className="mt-2 text-[20px] leading-[27px] font-semibold text-black">{pickText(it.label, locale)}</p>
                 <p className="mt-1 text-[16px] text-[#414141]">{pickText(it.caption, locale)}</p>
               </li>
