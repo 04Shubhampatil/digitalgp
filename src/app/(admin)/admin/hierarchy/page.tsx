@@ -152,7 +152,7 @@ export default async function HierarchyPage({ searchParams }: { searchParams: Se
         }
       />
 
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
+      <nav aria-label={tc("breadcrumb")} className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted">
         <Link href="/admin/hierarchy" className="hover:text-primary">
           {t("hierarchy.breadcrumbRoot")}
         </Link>

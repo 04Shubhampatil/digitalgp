@@ -10,6 +10,7 @@ import { INFRA_MAP_FILE, INFRA_MAP_PINS, INFRA_MAP_SIZE } from "./infra-map-pins
 import { isDesignPicture } from "../design-media";
 import { TreeAdoptionButton } from "./TreeAdoptionForm";
 import { MarketPricesClient, type MarketView } from "./MarketPricesClient";
+import { localizeClock, localizeUnits, localizeWeather, marathiCondition } from "@/i18n/units";
 import { Band, Icon, cardClass, externalProps, list, mediaUrl, plain, readableText, tx, type B } from "./kit";
 
 const inr = (n: number | string) => Number(n).toLocaleString("en-IN");
@@ -189,7 +190,7 @@ export async function StatusCardsSection({ slug, locale, data }: SectionProps) {
                     <Icon name={c.icon} className="size-9" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[34px] leading-10 font-bold text-[#135130]">{c.primaryValue}</p>
+                    <p className="text-[34px] leading-10 font-bold text-[#135130]">{localizeUnits(c.primaryValue, locale)}</p>
                     {tx(c.statusText, locale) && <p className="text-[14px] font-semibold text-[#135130]">{tx(c.statusText, locale)}</p>}
                   </div>
                 </div>
@@ -526,7 +527,7 @@ export async function BudgetVisualizerSection({ slug, locale, data, siblings }: 
                 <li key={i} className="flex items-center justify-between py-2.5 text-[13px]">
                   <span className="text-black">{tx(f.label, locale)}</span>
                   <span className="font-semibold" style={{ color: f.colour }}>
-                    {f.value}
+                    {localizeUnits(f.value, locale)}
                   </span>
                 </li>
               ))}
@@ -726,7 +727,7 @@ export async function TreeAdoptionSection({ slug, locale, data }: SectionProps) 
                 <li key={i} className="flex flex-col items-center rounded-[10px] border border-black/10 bg-white px-1.5 py-4 text-center shadow-[0_0_8px_rgba(0,0,0,0.05)] sm:px-3 sm:py-5">
                   <Icon name={s.icon} className="size-10 text-[#2f8a3c]" />
                   <span className="mt-3 text-[14px] font-semibold text-black">{tx(s.title, locale)}</span>
-                  <span className="mt-1 text-[26px] leading-10 font-bold text-[#0f3d22] sm:text-[32px]">{s.value}</span>
+                  <span className="mt-1 text-[26px] leading-10 font-bold text-[#0f3d22] sm:text-[32px]">{localizeUnits(s.value, locale)}</span>
                   {tx(s.subText, locale) && <span className="mt-1 text-[14px] font-medium text-[#2f8a3c]">{tx(s.subText, locale)}</span>}
                 </li>
               ))}
@@ -815,7 +816,7 @@ export async function MarketPricesSection({ slug, locale, data }: SectionProps) 
     return {
       key,
       name,
-      updated: when ? t("lastUpdated", { date: when }) : "",
+      updated: when ? t("lastUpdated", { date: localizeClock(when, locale) }) : "",
       stale: !d.designSample && (valid ? new Date().getTime() - valid.getTime() > STALE_DAYS * 86_400_000 : true),
       rows: list<PriceRow>(raw).map((r) => ({
         commodity: tx(r.commodity, locale),
@@ -902,7 +903,7 @@ export async function WeatherUpdateSection({ slug, locale, data }: SectionProps)
   const useLive = live?.source === "live" && !!live.current;
   // Values arrive with their unit ("31°C", "82%") from the weather service and plain ("31") from older manual rows.
   const bare = (v?: string) => String(v ?? "").replace(/\s*(°\s*C?|%)\s*$/i, "");
-  const c = useLive ? { ...live!.current!, condition: plain(live!.current!.condition, locale) } : d.current ? { ...d.current, condition: tx(d.current.condition, locale) } : null;
+  const c = useLive ? { ...live!.current!, condition: (locale === "mr" && marathiCondition(live!.current!.condition)) || plain(live!.current!.condition, locale) } : d.current ? { ...d.current, condition: tx(d.current.condition, locale) } : null;
   const days = useLive ? (live!.forecast ?? []) : list<{ date?: string; icon?: string; maxTemp?: string; minTemp?: string }>(d.forecast);
   if (!c) return null;
   const loc = locale === "mr" ? "mr-IN" : "en-IN";
@@ -931,7 +932,7 @@ export async function WeatherUpdateSection({ slug, locale, data }: SectionProps)
         </div>
         <dl className="grid gap-0.5 text-[13px]">
           <div className="flex gap-1"><dt>{t("humidity")}:</dt><dd>{bare(c.humidity)}%</dd></div>
-          <div className="flex gap-1"><dt>{t("wind")}:</dt><dd>{c.wind}</dd></div>
+          <div className="flex gap-1"><dt>{t("wind")}:</dt><dd>{localizeWeather(c.wind, locale)}</dd></div>
           <div className="flex gap-1"><dt>{t("feelsLike")}:</dt><dd>{bare(c.feelsLike)}°C</dd></div>
         </dl>
       </div>
@@ -978,7 +979,7 @@ export async function GreenScoreboardSection({ locale, data }: SectionProps) {
                 ) : (
                   <Icon name={s.icon} className="size-10" />
                 )}
-                <p className="mt-3 text-[32px] leading-10 font-bold">{typeof s.value === "string" ? s.value : tx(s.value, locale)}</p>
+                <p className="mt-3 text-[32px] leading-10 font-bold">{localizeUnits(typeof s.value === "string" ? s.value : tx(s.value, locale), locale)}</p>
                 <p className="mt-1 text-[16px] leading-6 font-semibold">{tx(s.title, locale)}</p>
                 {tx(s.description, locale) && <p className="mt-1 text-[14px] opacity-90">{tx(s.description, locale)}</p>}
               </li>

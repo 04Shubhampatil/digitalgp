@@ -226,7 +226,7 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Sea
           <p className="text-xs text-muted">
             {shown.length === 0 ? "0" : `${(pageNo - 1) * PAGE_SIZE + 1}–${(pageNo - 1) * PAGE_SIZE + view.length}`} {t("websites.of")} {shown.length.toLocaleString()}
           </p>
-          <nav aria-label="Pagination" className="flex items-center gap-1.5">
+          <nav aria-label={tc("pagination")} className="flex items-center gap-1.5">
             {pageNo > 1 && (
               <Link href={qs({ page: String(pageNo - 1) })} aria-label={tc("firstPage")} className="flex size-8 items-center justify-center rounded-[6px] border border-line text-sm text-muted hover:bg-surface-soft">
                 ‹

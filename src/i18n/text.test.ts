@@ -10,6 +10,8 @@ describe("marathiDate", () => {
 
   it("leaves anything else alone", () => {
     expect(marathiDate("Monday to Friday")).toBeNull();
+    expect(marathiDate("Jul 2025")).toBe("जुलै २०२५");
+    expect(marathiDate("Marathi 2025")).toBeNull();
     expect(marathiDate("31 Feb 2025")).toBeNull();
     expect(marathiDate("Phase 2 2025")).toBeNull();
     expect(marathiDate("")).toBeNull();

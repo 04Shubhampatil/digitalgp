@@ -1,5 +1,6 @@
 import { FigmaIcon, statIconName } from "@/components/ui/FigmaIcon";
 import { pickText, type Bilingual } from "@/i18n/text";
+import { localizeUnits } from "@/i18n/units";
 import type { SectionProps } from "./index";
 
 interface QuickStatsData {
@@ -26,7 +27,7 @@ export function QuickStatsSection({ locale, data, pageKey }: SectionProps) {
                   <FigmaIcon name={item.icon ?? statIconName(item.label?.en, i)} width={49} className="shrink-0" />
                   <div className="flex flex-col gap-[7px] p-2">
                     <dd className="text-[20px] leading-[27px] text-black">
-                      {item.value}
+                      {localizeUnits(item.value, locale)}
                       {unit && <span className="ml-1 text-[14px]">{unit}</span>}
                     </dd>
                     {/* Figma wraps the three-word labels ("Hectares / Agriculture Area", "Govt. Schemes / Implemented"). */}
@@ -52,7 +53,7 @@ export function QuickStatsSection({ locale, data, pageKey }: SectionProps) {
               <div key={i} className="flex flex-col items-center text-center">
                 <FigmaIcon name={item.icon ?? statIconName(item.label?.en, i)} width={52} />
                 <dd className="mt-[3px] text-[23px] leading-[31px] font-semibold text-black">
-                  {item.value}
+                  {localizeUnits(item.value, locale)}
                   {/* `unit` follows the value, e.g. "1,243 Hectares" or "91 %". */}
                   {unit && <span className="ml-1 text-[15px] font-semibold">{unit}</span>}
                 </dd>

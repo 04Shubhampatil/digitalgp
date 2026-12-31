@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { pair } from "@/i18n/text";
+import { localizeUnits } from "@/i18n/units";
 import { listPublicSuccessStories } from "@/lib/api/public";
 import { detailHref, resolveHref } from "@/lib/href";
 import type { SectionProps } from "../index";
@@ -206,7 +207,7 @@ export function TopStatsSection({ locale, data }: SectionProps) {
                 )}
                 <span className="min-w-0">
                   <span className="block text-[20px] leading-[30px] font-semibold whitespace-nowrap text-black">
-                    {s.value}
+                    {localizeUnits(s.value, locale)}
                     {tx(s.unit, locale) && <span className="ml-1 text-[13px] font-medium text-[#414141]">{tx(s.unit, locale)}</span>}
                   </span>
                   <span className="mt-[5px] block max-w-[144px] text-[14px] leading-6 text-black">{tx(s.title, locale)}</span>
@@ -240,7 +241,7 @@ export function TopStatsSection({ locale, data }: SectionProps) {
                 <span className="flex min-w-0 flex-col gap-2 leading-6">
                   <span className="truncate text-[14px] font-bold text-black">{tx(s.title, locale)}</span>
                   <span className="truncate text-[24px] font-bold text-black">
-                    {s.value}
+                    {localizeUnits(s.value, locale)}
                     {tx(s.unit, locale) && <span className="ml-1 text-[14px] font-medium text-[#414141]">{tx(s.unit, locale)}</span>}
                   </span>
                   {tx(s.description, locale) && <span className="truncate text-[14px] text-[#414141]">{tx(s.description, locale)}</span>}
@@ -274,7 +275,7 @@ export function TopStatsSection({ locale, data }: SectionProps) {
                 <span className="min-w-0">
                   <span className="block text-[12px] leading-[18px] whitespace-nowrap text-[#1a1a1a] uppercase">{tx(s.title, locale)}</span>
                   <span className="mt-[3px] block text-[22.5px] leading-[34px] font-bold whitespace-nowrap text-[#0f5a2e]">
-                    {s.value}
+                    {localizeUnits(s.value, locale)}
                     {tx(s.unit, locale) && <span className="ml-1 text-[12px] font-medium text-[#414141]">{tx(s.unit, locale)}</span>}
                   </span>
                   {change && (
@@ -310,7 +311,7 @@ export function TopStatsSection({ locale, data }: SectionProps) {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[18px] leading-6 font-semibold text-[#135130]">
-                    {s.value}
+                    {localizeUnits(s.value, locale)}
                     {tx(s.unit, locale) && <span className="ml-1 text-[12px] font-medium text-[#414141]">{tx(s.unit, locale)}</span>}
                   </span>
                   <span className="block text-[12px] font-medium text-black">{tx(s.title, locale)}</span>
@@ -325,7 +326,7 @@ export function TopStatsSection({ locale, data }: SectionProps) {
                 <Icon name={s.icon} />
               </span>
               <p className={`mt-3 text-[24px] leading-8 font-semibold ${fg ? "" : "text-[#135130]"}`}>
-                {s.value}
+                {localizeUnits(s.value, locale)}
                 {tx(s.unit, locale) && <span className={`ml-1 text-[13px] font-medium ${fg ? "opacity-80" : "text-[#414141]"}`}>{tx(s.unit, locale)}</span>}
               </p>
               <p className={`text-[14px] font-semibold ${fg ? "" : "text-black"}`}>{tx(s.title, locale)}</p>

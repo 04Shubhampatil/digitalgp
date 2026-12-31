@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -42,6 +43,7 @@ export function CalendarCard({
   /** Figma "Interactive Calendar" look (Announcements): header picture, month menu, 48px day cells, event box. */
   figma?: { iconUrl?: string; id?: string; prevLabel: string; nextLabel: string };
 }) {
+  const tc = useTranslations("common");
   const start = new Date(initial);
   // Open on the current month when it has events, else on the nearest month that does (the design shows a busy month).
   const startMonth = start.toISOString().slice(0, 7);
@@ -192,10 +194,10 @@ export function CalendarCard({
             {monthNames[month]} {year}
           </span>
           <span className="flex gap-3">
-            <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="rounded p-0.5 hover:bg-black/5">
+            <button type="button" onClick={() => shift(-1)} aria-label={tc("previousMonth")} className="rounded p-0.5 hover:bg-black/5">
               <ChevronLeft className="size-4" />
             </button>
-            <button type="button" onClick={() => shift(1)} aria-label="Next month" className="rounded p-0.5 hover:bg-black/5">
+            <button type="button" onClick={() => shift(1)} aria-label={tc("nextMonth")} className="rounded p-0.5 hover:bg-black/5">
               <ChevronRight className="size-4" />
             </button>
           </span>

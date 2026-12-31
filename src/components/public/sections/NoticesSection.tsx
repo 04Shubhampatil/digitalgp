@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { marathiFor } from "@/i18n/mr-fallback";
-import { pair, pickText, type Bilingual } from "@/i18n/text";
+import { localizeDate, pair, pickText, type Bilingual } from "@/i18n/text";
 import { listPublicAnnouncementCategories, listPublicAnnouncements, publicMediaUrl } from "@/lib/api/public";
 import type { Bilingual as BL } from "@/i18n/text";
 import { pageHref } from "@/config/public-nav";
@@ -29,7 +29,7 @@ export async function NoticesSection({ slug, locale, data, siblings }: SectionPr
   let tabs: NoticeTab[] = (d.tabs ?? []).map((tab, i) => ({
     key: tab.key ?? String(i),
     label: pickText(tab.label, locale),
-    items: (tab.items ?? []).map((n) => ({ day: n.day ?? "", monthYear: n.monthYear ?? "", title: pickText(n.title, locale), isNew: n.isNew })),
+    items: (tab.items ?? []).map((n) => ({ day: n.day ?? "", monthYear: localizeDate(n.monthYear, locale), title: pickText(n.title, locale), isNew: n.isNew })),
   }));
   if (published) {
     const day = new Intl.DateTimeFormat(locale === "mr" ? "mr-IN" : "en-IN", { day: "2-digit" });

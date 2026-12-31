@@ -258,6 +258,7 @@ export async function SchemeCoverageSection({ slug, locale, data, siblings }: Se
     selectScheme: td("selectScheme"),
     allSchemes: td("allSchemes"),
     ward: td.raw("wardShort") as string,
+    wardColumn: t("wardCol"),
     wardNo: td.raw("wardNo") as string,
     clickWard: td("clickWard"),
     zoomIn: td("zoomIn"),

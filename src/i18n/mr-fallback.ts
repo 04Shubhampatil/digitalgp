@@ -650,6 +650,23 @@ const MR: Record<string, string> = {
   "Active Participants": "सक्रिय सहभागी",
   "IAS Officer": "आयएएस अधिकारी",
   "Village Indicators": "गाव निर्देशक",
+  // About page text and newspaper names
+  "Internal Road Construction": "अंतर्गत रस्ता बांधकाम",
+  "Savardari has grown from a close-knit farming settlement into a progressive village connected with education, industry, and improved public services. The village continues to value its traditional culture, temples, water resources, and community gatherings while steadily investing in roads, sanitation, digital literacy, and transparent service delivery.":
+    "सवरदरी हे एकमेकांशी घट्ट जोडलेल्या शेतकरी वस्तीपासून शिक्षण, उद्योग आणि सुधारित सार्वजनिक सेवांशी जोडलेले प्रगतिशील गाव बनले आहे. रस्ते, स्वच्छता, डिजिटल साक्षरता आणि पारदर्शक सेवा यांत सातत्याने गुंतवणूक करतानाच गाव आपली पारंपरिक संस्कृती, मंदिरे, जलस्रोत आणि सामूहिक मेळावे यांचे जतन करत आहे.",
+  "With the participation of Gram Sabha members, local committees, self-help groups, farmers, youth, and senior citizens, the Panchayat works to balance development with the village's environmental and social heritage.":
+    "ग्रामसभा सदस्य, स्थानिक समित्या, बचत गट, शेतकरी, युवक आणि ज्येष्ठ नागरिक यांच्या सहभागातून पंचायत विकास आणि गावाचा पर्यावरणीय व सामाजिक वारसा यांचा समतोल राखण्याचे काम करते.",
+  "Gram Panchayat Savardari works for transparent administration, essential services, village development, and citizen welfare while protecting the natural character and heritage of the village":
+    "ग्रामपंचायत सवरदरी गावाचे नैसर्गिक वैशिष्ट्य आणि वारसा जपत पारदर्शक प्रशासन, अत्यावश्यक सेवा, ग्रामविकास आणि नागरिकांच्या कल्याणासाठी काम करते",
+  "Core values": "मूलभूत मूल्ये",
+  Transparency: "पारदर्शकता",
+  "Monday to Friday: 9:45 am to 6:15 pm. Weekends and Sundays: Closed": "सोमवार ते शुक्रवार: सकाळी ९:४५ ते सायंकाळी ६:१५. शनिवार, रविवार: बंद",
+  // newspapers of the press coverage block
+  "Lokmat Times": "लोकमत टाइम्स",
+  Loksatta: "लोकसत्ता",
+  "The Free Press Journal": "द फ्री प्रेस जर्नल",
+  Navbharat: "नवभारत",
+  Pudhari: "पुढारी",
 };
 
 /** Normalise English text for lookup: drop zero-width characters and stray spaces before full stops. */

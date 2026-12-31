@@ -28,6 +28,8 @@ export interface CoverageLabels {
   allSchemes: string;
   /** "Ward {no}" */
   ward: string;
+  /** Column heading of the ward names. */
+  wardColumn: string;
   /** "Ward No. {no}" */
   wardNo: string;
   households: string;
@@ -348,7 +350,7 @@ export function SchemeCoverageClient({
           </caption>
           <thead>
             <tr>
-              <th>{labels.ward}</th>
+              <th>{labels.wardColumn}</th>
               <th>{labels.households}</th>
               <th>{labels.beneficiaries}</th>
             </tr>

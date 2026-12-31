@@ -29,13 +29,16 @@ export function pair(en: string | null | undefined, mr: string | null | undefine
 
 const MONTH_INDEX: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const mrDate = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const mrMonth = new Intl.DateTimeFormat("mr-IN", { month: "short", year: "numeric", timeZone: "UTC" });
 
 /**
  * A date written as English text in stored content ("05 Nov 2025", "May 10, 2024") in Marathi, e.g. "५ नोव्हेंबर, २०२५".
- * Returns null for anything that is not a plain day / month / year date, so other text is never touched.
+ * A month with a year ("Jul 2025") works too. Returns null for anything that is not a plain date, so other text is never touched.
  */
 export function marathiDate(text: string | null | undefined): string | null {
   const s = (text ?? "").trim();
+  const monthYear = /^(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{4})$/i.exec(s);
+  if (monthYear) return mrMonth.format(new Date(Date.UTC(Number(monthYear[2]), MONTH_INDEX[monthYear[1]!.slice(0, 3).toLowerCase()]!, 1)));
   const dmy = /^(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/.exec(s);
   const mdy = /^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(s);
   const [day, mon, year] = dmy ? [dmy[1]!, dmy[2]!, dmy[3]!] : mdy ? [mdy[2]!, mdy[1]!, mdy[3]!] : [];
@@ -56,4 +59,10 @@ export function localizeDate(text: string | undefined, locale: UiLocale): string
 /** A name stored as `nameEn` / `nameMr` in the language of the UI (falls back to the other language, then `fallback`). */
 export function localName(en: string | null | undefined, mr: string | null | undefined, locale: UiLocale, fallback = ""): string {
   return pickText({ en: en ?? undefined, mr: mr ?? undefined }, locale, fallback);
+}
+
+/** Browser tab title of a website: "Savardari Gram Panchayat" / "ग्रामपंचायत सवरदरी". */
+export function websiteTitle(tenant: { nameEn: string; nameMr: string }, locale: UiLocale): string {
+  if (locale === "mr" && tenant.nameMr.trim()) return /ग्राम\s?पंचायत/.test(tenant.nameMr) ? tenant.nameMr.trim() : `ग्रामपंचायत ${tenant.nameMr.trim()}`;
+  return /gram panchayat/i.test(tenant.nameEn) ? tenant.nameEn : `${tenant.nameEn} Gram Panchayat`;
 }

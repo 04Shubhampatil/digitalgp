@@ -14,6 +14,8 @@ export interface WardMapLabels {
   sampleData: string;
   /** Button that goes back from one ward to the whole map. */
   allWards: string;
+  /** Name of the map for screen readers. */
+  map: string;
 }
 
 export interface WardRow {
@@ -192,7 +194,7 @@ function SchematicWardMap({ wards, active, focused, onSelect, onReset, labels, s
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the design's map picture */}
       <img src="/images/figma/ward-map-figma.jpg" alt="" draggable={false} className="absolute inset-0 size-full object-cover select-none" />
-      <svg viewBox={`0 0 ${WARD_MAP_W} ${WARD_MAP_H}`} className="absolute inset-0 size-full" role="group" aria-label="Ward map">
+      <svg viewBox={`0 0 ${WARD_MAP_W} ${WARD_MAP_H}`} className="absolute inset-0 size-full" role="group" aria-label={labels.map}>
         {WARD_SHAPES.map((s, i) => {
           const w = wards[i];
           const on = i === active;
@@ -252,7 +254,7 @@ function WardMap({ wards, active, onSelect, labels }: { wards: WardView[]; activ
   if (projected && projected.shapes.some(Boolean)) {
     return (
       <ZoomableFrame labels={labels} className="max-h-[300px] w-full" style={{ aspectRatio: "600 / 420" }}>
-        <svg viewBox="0 0 600 420" role="group" aria-label="Ward map" className="absolute inset-0 size-full">
+        <svg viewBox="0 0 600 420" role="group" aria-label={labels.map} className="absolute inset-0 size-full">
           {wards.map((x, i) => {
             const s = projected.shapes[i];
             if (!s) return null;
